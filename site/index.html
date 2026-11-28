@@ -82,6 +82,9 @@ h1 .line>span{display:inline-block;transform:translateY(110%);animation:rise 1.2
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
 .btn:hover{transform:translateY(-2px) scale(1.02)}
 .btn:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+/* press: instant down, eased release (after Uiverse.io by WhiteNervosa, MIT) */
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.06s}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn:active{transform:none}}
 .btn.primary{background:#fff;color:#0a0b12;box-shadow:0 12px 40px rgba(143,140,255,.35)}
 .btn.primary::after{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--a,0deg),#43e0a5,#f5c652,#ff7a6b,#8f8cff,#43e0a5);filter:blur(10px);opacity:.75;animation:ring 5s linear infinite}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -602,15 +605,23 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <div><span class="zh">所有数据都留在你的电脑上，没有遥测，也没有自动更新。宣传片和截图均为演示数据。</span><span class="en">Everything stays on your Mac: no telemetry, no auto‑update. The film and screenshots use sample data.</span></div>
+    <div><span class="zh">所有数据都留在你的电脑上，没有遥测。自动更新只下载、不上传，每次都校验 Ed25519 签名。宣传片和截图均为演示数据。</span><span class="en">Everything stays on your Mac: no telemetry. The updater only downloads, and checks every download against an Ed25519 signature. The film and screenshots use sample data.</span></div>
     <div><span class="zh">基于 <a href="https://github.com/jazzenchen/agent-hud-open">Agent HUD</a>（Apache‑2.0）· 作者 <a href="http://git.dev.sh.ctripcorp.com/ckxu">许成凯</a> · <a href="http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/issues">反馈问题</a> · 下一代综合体 <a href="https://pages.release.ctripcorp.com/ckxu/vanguard/">Vanguard ↗</a></span><span class="en">Built on <a href="https://github.com/jazzenchen/agent-hud-open">Agent HUD</a> (Apache‑2.0) · by <a href="http://git.dev.sh.ctripcorp.com/ckxu">Chengkai Xu</a> · <a href="http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/issues">Report a problem</a> · next generation: <a href="https://pages.release.ctripcorp.com/ckxu/vanguard/">Vanguard ↗</a></span></div>
   </div>
 </footer>
 
+<!-- GSAP 3.15.0, self-hosted (assets/vendor/README.md). If these fail to load, the page falls back to plain scroll-linked drawing. -->
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+<script src="assets/vendor/MotionPathPlugin.min.js"></script>
 <script>
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* G: GSAP when it loaded and motion is allowed; every use below has a plain fallback */
+  var G = !reduce && window.gsap && window.ScrollTrigger ? window.gsap : null;
+  if (G) G.registerPlugin.apply(G, [window.ScrollTrigger, window.DrawSVGPlugin, window.MotionPathPlugin].filter(Boolean));
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
@@ -623,7 +634,8 @@ footer a{color:var(--muted)}
     root.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
     document.title = titles[l];
     document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === l)); });
-    update();
+    cacheStatement();
+    refreshScroll();   // the two languages lay out to different heights
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-set-lang]");
@@ -646,6 +658,7 @@ footer a{color:var(--muted)}
   function count(el) {
     var target = +el.getAttribute("data-count"), suffix = el.getAttribute("data-suffix") || "", t0 = null;
     if (reduce) { el.textContent = target + suffix; return; }
+    if (G) { var o = { v: 0 }; G.to(o, { v: target, duration: 1.4, ease: "power3.out", onUpdate: function () { el.textContent = Math.round(o.v) + suffix; } }); return; }
     function step(ts) { if (!t0) t0 = ts; var k = clamp((ts - t0) / 1400, 0, 1); el.textContent = Math.round(target * ease(k)) + suffix; if (k < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
@@ -677,15 +690,72 @@ footer a{color:var(--muted)}
   var out = document.getElementById("out"), back = document.getElementById("back");
   var outLit = document.getElementById("outLit"), backLit = document.getElementById("backLit");
   var outLen = out.getTotalLength(), backLen = back.getTotalLength();
-  outLit.style.strokeDasharray = backLit.style.strokeDasharray = "0 99999";
   var card = document.getElementById("card"), nClaude = document.getElementById("nClaude"), nCodex = document.getElementById("nCodex");
   var bAsk = document.getElementById("bAsk"), bGot = document.getElementById("bGot"), bBack = document.getElementById("bBack");
   var steps = document.querySelectorAll(".caption [data-step]");
   var lastY = 0, filmVisibility = function () {};
 
-  function sectionProgress(el) {
+  /* the card, the names, the bubbles and the caption follow the section's progress f */
+  function flightState(f) {
+    card.classList.toggle("show", f > 0.04 && f < 0.36);
+    card.classList.toggle("pressed", f > 0.2 && f < 0.36);
+    nClaude.classList.toggle("on", f < 0.36 || f > 0.86);
+    nCodex.classList.toggle("on", f > 0.56 && f < 0.86);
+    bAsk.classList.toggle("show", f > 0.04 && f < 0.3);
+    bGot.classList.toggle("show", f > 0.56 && f < 0.7);
+    bBack.classList.toggle("show", f > 0.88);
+    var step = f < 0.2 ? 0 : f < 0.36 ? 1 : f < 0.62 ? 2 : 3;
+    steps.forEach(function (el) { el.classList.toggle("on", +el.getAttribute("data-step") === step); });
+  }
+  /* paper plane as one timeline, 1 unit long so its progress is the section's progress:
+     out along #out (0.36 to 0.56), rest at Codex, back along #back (0.66 to 0.88); the trail draws behind it */
+  var planeTl = null;
+  if (G && window.DrawSVGPlugin && window.MotionPathPlugin) {
+    var along = function (path) { return { path: path, align: path, alignOrigin: [16 / 34, 0.5], autoRotate: true }; };
+    planeTl = G.timeline({ paused: true, defaults: { ease: "power2.inOut" }, onUpdate: function () { flightState(planeTl.time()); } })
+      .set(plane, { opacity: 1 }, 0.36)
+      .to(plane, { motionPath: along(out), duration: 0.2 }, 0.36)
+      .fromTo(outLit, { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.2 }, 0.36)
+      .set(plane, { opacity: 0 }, 0.58)
+      .set(plane, { opacity: 1 }, 0.66)
+      .to(plane, { motionPath: along(back), duration: 0.22 }, 0.66)
+      .fromTo(backLit, { drawSVG: "0%" }, { drawSVG: "100%", duration: 0.22 }, 0.66)
+      .set(plane, { opacity: 0 }, 0.9)
+      .set({}, {}, 1);
+  } else {
+    outLit.style.strokeDasharray = backLit.style.strokeDasharray = "0 99999";
+  }
+
+  /* statement: which language's words are showing; read once per language, not every frame */
+  var stmtWords = [], stmtLit = [];
+  function cacheStatement() {
+    stmtWords = []; stmtLit = [];
+    statement.querySelectorAll("p").forEach(function (p) {
+      if (getComputedStyle(p).display === "none") return;
+      stmtWords.push(p.querySelectorAll(".w")); stmtLit.push(-1);
+    });
+  }
+
+  /* where a section is for a given scroll position: 0 when its top reaches the top, 1 when its bottom reaches the bottom */
+  function progressAt(el, y) {
     var r = el.getBoundingClientRect(), total = r.height - innerHeight;
-    return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+    return total > 0 ? clamp((y - (r.top + window.scrollY)) / total, 0, 1) : 0;
+  }
+
+  /* scroll smoothing: a proxy follows the scroll position with a short lag (ScrollTrigger scrub),
+     and every scroll-linked scene draws from it, so a wheel notch glides instead of jumping */
+  var sm = { y: window.scrollY };
+  if (G) {
+    var lag = window.matchMedia && matchMedia("(pointer: coarse)").matches ? 0.35 : 0.6;
+    G.fromTo(sm, { y: 0 }, { y: function () { return ScrollTrigger.maxScroll(window); }, ease: "none", immediateRender: false,
+      scrollTrigger: { start: 0, end: "max", scrub: lag, invalidateOnRefresh: true },
+      onUpdate: function () { drawScroll(sm.y); } });
+    sm.y = window.scrollY;
+  }
+  function refreshScroll() {
+    if (G) ScrollTrigger.refresh();
+    update();
+    if (G) drawScroll(sm.y);
   }
   function fly(path, len, lit, k) {
     var d = len * k, p = path.getPointAtLength(d), q = path.getPointAtLength(Math.min(len, d + 1));
@@ -701,40 +771,39 @@ footer a{color:var(--muted)}
     lastY = y;
     filmVisibility();
     if (reduce) return;
+    if (!G) drawScroll(y);   // with GSAP the smoothing proxy calls drawScroll
+  }
 
+  /* everything that follows the scroll position, drawn for scroll position y */
+  function drawScroll(y) {
     // hero: the copy lifts and fades, the panel comes forward
     var k = clamp(y / innerHeight, 0, 1);
     heroCopy.style.transform = "translateY(" + (-k * 120) + "px)";
     heroCopy.style.opacity = String(1 - k * 1.25);
     film.style.transform = "scale(" + (0.92 + 0.08 * clamp(k * 1.6, 0, 1)) + ")";
 
-    // statement: words light up one after another
-    var s = sectionProgress(statement);
-    statement.querySelectorAll("p").forEach(function (p) {
-      if (getComputedStyle(p).display === "none") return;
-      var words = p.querySelectorAll(".w"), lit = Math.round(clamp((s - 0.08) / 0.75, 0, 1) * words.length);
-      words.forEach(function (w, i) { w.classList.toggle("lit", i < lit); });
+    // statement: words light up one after another (only the words whose state changed are touched)
+    var s = progressAt(statement, y);
+    stmtWords.forEach(function (words, n) {
+      var lit = Math.round(clamp((s - 0.08) / 0.75, 0, 1) * words.length), was = stmtLit[n];
+      if (lit === was) return;
+      var a = was < 0 ? 0 : Math.min(lit, was), b = was < 0 ? words.length : Math.max(lit, was);
+      for (var i = a; i < b; i++) words[i].classList.toggle("lit", i < lit);
+      stmtLit[n] = lit;
     });
 
     // paper plane: ask, Send, fly out, fly back
-    var f = sectionProgress(flight), step;
-    card.classList.toggle("show", f > 0.04 && f < 0.36);
-    card.classList.toggle("pressed", f > 0.2 && f < 0.36);
-    nClaude.classList.toggle("on", f < 0.36 || f > 0.86);
-    nCodex.classList.toggle("on", f > 0.56 && f < 0.86);
-    bAsk.classList.toggle("show", f > 0.04 && f < 0.3);
-    bGot.classList.toggle("show", f > 0.56 && f < 0.7);
-    bBack.classList.toggle("show", f > 0.88);
+    var f = progressAt(flight, y);
+    if (planeTl) { planeTl.progress(f); return; }
+    flightState(f);
     if (f < 0.36) { plane.setAttribute("opacity", "0"); outLit.style.strokeDasharray = backLit.style.strokeDasharray = "0 99999"; }
     else if (f < 0.58) { plane.setAttribute("opacity", "1"); fly(out, outLen, outLit, ease(clamp((f - 0.36) / 0.2, 0, 1))); backLit.style.strokeDasharray = "0 99999"; }
     else if (f < 0.66) { plane.setAttribute("opacity", "0"); outLit.style.strokeDasharray = outLen + " 99999"; }
     else { plane.setAttribute("opacity", f > 0.9 ? "0" : "1"); fly(back, backLen, backLit, ease(clamp((f - 0.66) / 0.22, 0, 1))); outLit.style.strokeDasharray = outLen + " 99999"; }
-    step = f < 0.2 ? 0 : f < 0.36 ? 1 : f < 0.62 ? 2 : 3;
-    steps.forEach(function (el) { el.classList.toggle("on", +el.getAttribute("data-step") === step); });
   }
   var ticking = false;
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
-  addEventListener("resize", update);
+  addEventListener("resize", function () { requestAnimationFrame(refreshScroll); });
 
   /* ---- the film: muted autoplay while on screen, sound and full screen on demand ---- */
   var video = document.getElementById("filmVideo"), filmBar = film.querySelector(".film-bar i");
