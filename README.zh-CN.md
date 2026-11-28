@@ -1,4 +1,4 @@
-<a href="https://chengkaixu123.github.io/si-future-hud/">
+<a href="https://julianization.github.io/si-future-hud/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/si-future-hud/media/film/hero-dark-zh.webp">
     <img src="docs/si-future-hud/media/film/hero-zh.webp" width="100%" alt="SI Future HUD：你的 AI 助手们，就住在屏幕边上。MacBook 刘海四周流转着一圈光，额度面板浮在下面。">
@@ -11,16 +11,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ChengkaiXu123/si-future-hud/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/ChengkaiXu123/si-future-hud?style=flat-square&label=release&color=30D158"></a>
+  <a href="https://github.com/Julianization/si-future-hud/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/Julianization/si-future-hud?style=flat-square&label=release&color=30D158"></a>
   <img alt="macOS 12 及以上" src="https://img.shields.io/badge/macOS-12%2B-1D1D1F?style=flat-square&logo=apple&logoColor=white">
   <img alt="Apple 芯片" src="https://img.shields.io/badge/Apple%20silicon-arm64-1D1D1F?style=flat-square">
-  <a href="https://github.com/ChengkaiXu123/si-future-hud/releases"><img alt="下载次数" src="https://img.shields.io/github/downloads/ChengkaiXu123/si-future-hud/total?style=flat-square&color=0A7CFF"></a>
+  <a href="https://github.com/Julianization/si-future-hud/releases"><img alt="下载次数" src="https://img.shields.io/github/downloads/Julianization/si-future-hud/total?style=flat-square&color=0A7CFF"></a>
   <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-6E6E73?style=flat-square"></a>
   <a href="https://github.com/jazzenchen/agent-hud-open"><img alt="基于 Agent HUD" src="https://img.shields.io/badge/based%20on-Agent%20HUD-6E6E73?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://chengkaixu123.github.io/si-future-hud/SI-Future-HUD.dmg">
+  <a href="https://julianization.github.io/si-future-hud/SI-Future-HUD.dmg">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/si-future-hud/media/film/download-dark-zh.svg">
       <img src="docs/si-future-hud/media/film/download-light-zh.svg" height="52" alt="下载 Mac 版">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://chengkaixu123.github.io/si-future-hud/"><b>官网</b></a>
+  <a href="https://julianization.github.io/si-future-hud/"><b>官网</b></a>
   &nbsp;·&nbsp; <a href="#影片">影片</a>
   &nbsp;·&nbsp; <a href="docs/si-future-hud/INSTALL.zh-CN.md">安装</a>
   &nbsp;·&nbsp; <a href="docs/si-future-hud/GUIDE.zh-CN.md">使用指南</a>
@@ -76,10 +76,10 @@
 
 ## 影片
 
-<a href="https://github.com/ChengkaiXu123/si-future-hud/releases/download/v0.1.5/SI-Future-HUD-film-1080p60.mp4"><img src="docs/si-future-hud/media/film/poster-film.jpg" width="100%" alt="SI Future HUD 宣传片：暗色地平线上发光的刘海。点击播放。"></a>
+<a href="https://github.com/Julianization/si-future-hud/releases/download/v0.1.5/SI-Future-HUD-film-1080p60.mp4"><img src="docs/si-future-hud/media/film/poster-film.jpg" width="100%" alt="SI Future HUD 宣传片：暗色地平线上发光的刘海。点击播放。"></a>
 <p align="center"><sub>▶ <b>宣传片</b> · 3 分钟 · 1080p60 · 随 v0.1.5 发布</sub></p>
 
-<a href="https://github.com/ChengkaiXu123/si-future-hud/releases/download/v0.1.7/SI-Future-HUD-one-brain-four-agents-1080p.mp4"><img src="docs/si-future-hud/media/film/poster-one-brain.jpg" width="100%" alt="一个大脑，四个助手：Claude、Codex、程小帮和 Grok Bot 同时开工。点击播放。"></a>
+<a href="https://github.com/Julianization/si-future-hud/releases/download/v0.1.7/SI-Future-HUD-one-brain-four-agents-1080p.mp4"><img src="docs/si-future-hud/media/film/poster-one-brain.jpg" width="100%" alt="一个大脑，四个助手：Claude、Codex、程小帮和 Grok Bot 同时开工。点击播放。"></a>
 <p align="center"><sub>▶ <b>一个大脑，四个助手</b> · 45 秒 · 1080p · 随 v0.1.7 发布</sub></p>
 
 <br>
@@ -100,7 +100,7 @@ Agent HUD 支持的其他助手也都保留，比如 DeepSeek、GitHub Copilot C
 
 ## 开始使用
 
-1. **下载**：直接下载 [SI-Future-HUD.dmg](https://pages.release.ctripcorp.com/ckxu/si-future-hud/SI-Future-HUD.dmg)（45 MB，免登录），或者到[发布页](http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/releases/permalink/latest)下载（带校验文件）。不在公司网络里，就到 [GitHub 发布页](https://github.com/ChengkaiXu123/si-future-hud/releases/latest)下载（免登录）。需要 Apple 芯片的 Mac，macOS 12 或更新。
+1. **下载**：直接下载 [SI-Future-HUD.dmg](https://pages.release.ctripcorp.com/ckxu/si-future-hud/SI-Future-HUD.dmg)（45 MB，免登录），或者到[发布页](http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/releases/permalink/latest)下载（带校验文件）。不在公司网络里，就到 [GitHub 发布页](https://github.com/Julianization/si-future-hud/releases/latest)下载（免登录）。需要 Apple 芯片的 Mac，macOS 12 或更新。
 2. **拖进「应用程序」**，再从「应用程序」里打开。
 3. **放行一次**：在「系统设置 → 隐私与安全性」里点「仍要打开」。这是临时签名的内部版本，没有经过苹果公证。
 
@@ -154,8 +154,8 @@ App 会生成在 `target/release/bundle/macos/`。要发给别人用的版本，
 
 改动的文件清单见 **[docs/si-future-hud/CHANGES.md](docs/si-future-hud/CHANGES.md)**，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-<a href="https://github.com/ChengkaiXu123/vanguard-app"><img src="docs/si-future-hud/media/film/family-zh.jpg" width="100%" alt="两款产品。Vanguard，整支小队；SI Future HUD，只要刘海。"></a>
-<p align="center">想带整支小队、HUD 也内置？看看 <a href="https://github.com/ChengkaiXu123/vanguard-app"><b>Vanguard</b></a>。</p>
+<a href="https://github.com/Julianization/vanguard-app"><img src="docs/si-future-hud/media/film/family-zh.jpg" width="100%" alt="两款产品。Vanguard，整支小队；SI Future HUD，只要刘海。"></a>
+<p align="center">想带整支小队、HUD 也内置？看看 <a href="https://github.com/Julianization/vanguard-app"><b>Vanguard</b></a>。</p>
 
 ## 致谢与许可
 
@@ -165,4 +165,4 @@ SI Future HUD 基于 Jazzen Chen 和贡献者们开发的 **[Agent HUD](https://
 
 Claude、Codex、Cursor、Grok、程小帮是各自所有者的商标，本项目与它们没有隶属关系。宣传片和截图里都是演示数据。
 
-<p align="center"><sub>作者 <a href="https://github.com/ChengkaiXu123">许成凯 Chengkai Xu</a> · SI Future</sub></p>
+<p align="center"><sub>作者 <a href="https://github.com/Julianization">许成凯 Chengkai Xu</a> · SI Future</sub></p>
