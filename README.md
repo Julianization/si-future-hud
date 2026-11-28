@@ -1,4 +1,4 @@
-<a href="https://chengkaixu123.github.io/si-future-hud/">
+<a href="https://julianization.github.io/si-future-hud/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/si-future-hud/media/film/hero-dark.webp">
     <img src="docs/si-future-hud/media/film/hero.webp" width="100%" alt="SI Future HUD: your AI agents, living at the edge of your screen. A glowing ring of light circles the MacBook's notch while the quota panel floats below it.">
@@ -11,16 +11,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ChengkaiXu123/si-future-hud/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ChengkaiXu123/si-future-hud?style=flat-square&label=release&color=30D158"></a>
+  <a href="https://github.com/Julianization/si-future-hud/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Julianization/si-future-hud?style=flat-square&label=release&color=30D158"></a>
   <img alt="macOS 12 or later" src="https://img.shields.io/badge/macOS-12%2B-1D1D1F?style=flat-square&logo=apple&logoColor=white">
   <img alt="Apple silicon" src="https://img.shields.io/badge/Apple%20silicon-arm64-1D1D1F?style=flat-square">
-  <a href="https://github.com/ChengkaiXu123/si-future-hud/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/ChengkaiXu123/si-future-hud/total?style=flat-square&color=0A7CFF"></a>
+  <a href="https://github.com/Julianization/si-future-hud/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Julianization/si-future-hud/total?style=flat-square&color=0A7CFF"></a>
   <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-6E6E73?style=flat-square"></a>
   <a href="https://github.com/jazzenchen/agent-hud-open"><img alt="Based on Agent HUD" src="https://img.shields.io/badge/based%20on-Agent%20HUD-6E6E73?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://chengkaixu123.github.io/si-future-hud/SI-Future-HUD.dmg">
+  <a href="https://julianization.github.io/si-future-hud/SI-Future-HUD.dmg">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/si-future-hud/media/film/download-dark.svg">
       <img src="docs/si-future-hud/media/film/download-light.svg" height="52" alt="Download for macOS">
@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://chengkaixu123.github.io/si-future-hud/"><b>Website</b></a>
+  <a href="https://julianization.github.io/si-future-hud/"><b>Website</b></a>
   &nbsp;·&nbsp; <a href="#films">Films</a>
   &nbsp;·&nbsp; <a href="docs/si-future-hud/INSTALL.md">Install</a>
   &nbsp;·&nbsp; <a href="docs/si-future-hud/GUIDE.md">Guide</a>
@@ -76,10 +76,10 @@ Chengxiaobang looks it up and sends each agent its answer. The agents then compa
 
 ## Films
 
-<a href="https://github.com/ChengkaiXu123/si-future-hud/releases/download/v0.1.5/SI-Future-HUD-film-1080p60.mp4"><img src="docs/si-future-hud/media/film/poster-film.jpg" width="100%" alt="The SI Future HUD film: the notch glowing over a dark horizon. Click to play."></a>
+<a href="https://github.com/Julianization/si-future-hud/releases/download/v0.1.5/SI-Future-HUD-film-1080p60.mp4"><img src="docs/si-future-hud/media/film/poster-film.jpg" width="100%" alt="The SI Future HUD film: the notch glowing over a dark horizon. Click to play."></a>
 <p align="center"><sub>▶ <b>The film</b> · 3 minutes · 1080p60 · from v0.1.5</sub></p>
 
-<a href="https://github.com/ChengkaiXu123/si-future-hud/releases/download/v0.1.7/SI-Future-HUD-one-brain-four-agents-1080p.mp4"><img src="docs/si-future-hud/media/film/poster-one-brain.jpg" width="100%" alt="One brain, four agents: Claude, Codex, Chengxiaobang and Grok Bot working at once. Click to play."></a>
+<a href="https://github.com/Julianization/si-future-hud/releases/download/v0.1.7/SI-Future-HUD-one-brain-four-agents-1080p.mp4"><img src="docs/si-future-hud/media/film/poster-one-brain.jpg" width="100%" alt="One brain, four agents: Claude, Codex, Chengxiaobang and Grok Bot working at once. Click to play."></a>
 <p align="center"><sub>▶ <b>One brain, four agents</b> · 45 seconds · 1080p · from v0.1.7 · Chinese captions</sub></p>
 
 <br>
@@ -100,7 +100,7 @@ Everything else Agent HUD supports comes along too, for example DeepSeek, GitHub
 
 ## Get started
 
-1. **Download** [SI-Future-HUD.dmg](https://pages.release.ctripcorp.com/ckxu/si-future-hud/SI-Future-HUD.dmg) (45 MB, no sign‑in), or from the [release page](http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/releases/permalink/latest) with its checksums. Outside the company network, use the [GitHub release](https://github.com/ChengkaiXu123/si-future-hud/releases/latest) (no sign‑in). You need an Apple silicon Mac with macOS 12 or newer.
+1. **Download** [SI-Future-HUD.dmg](https://pages.release.ctripcorp.com/ckxu/si-future-hud/SI-Future-HUD.dmg) (45 MB, no sign‑in), or from the [release page](http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/releases/permalink/latest) with its checksums. Outside the company network, use the [GitHub release](https://github.com/Julianization/si-future-hud/releases/latest) (no sign‑in). You need an Apple silicon Mac with macOS 12 or newer.
 2. **Drag** SI Future HUD into **Applications**, then open it from there.
 3. **Allow it once.** In **System Settings → Privacy & Security**, click **Open Anyway**. The build is ad‑hoc signed, not notarized.
 
@@ -154,8 +154,8 @@ Without a whole signature, a downloaded copy is reported as *damaged*. Toolchain
 
 The full list of changed files is in **[docs/si-future-hud/CHANGES.md](docs/si-future-hud/CHANGES.md)**. The release history is in [CHANGELOG.md](CHANGELOG.md).
 
-<a href="https://github.com/ChengkaiXu123/vanguard-app"><img src="docs/si-future-hud/media/film/family.jpg" width="100%" alt="Two products. Vanguard, the whole squad. SI Future HUD, just the notch."></a>
-<p align="center">Want the whole squad, with the HUD built in? Meet <a href="https://github.com/ChengkaiXu123/vanguard-app"><b>Vanguard</b></a>.</p>
+<a href="https://github.com/Julianization/vanguard-app"><img src="docs/si-future-hud/media/film/family.jpg" width="100%" alt="Two products. Vanguard, the whole squad. SI Future HUD, just the notch."></a>
+<p align="center">Want the whole squad, with the HUD built in? Meet <a href="https://github.com/Julianization/vanguard-app"><b>Vanguard</b></a>.</p>
 
 ## Credits & license
 
@@ -165,4 +165,4 @@ Licensed under the [Apache License 2.0](LICENSE), like the project it is built o
 
 Claude, Codex, Cursor, Grok and Chengxiaobang are trademarks of their owners. This project is not affiliated with them. The film and screenshots use sample data.
 
-<p align="center"><sub>Made by <a href="https://github.com/ChengkaiXu123">Chengkai Xu (许成凯)</a> · SI Future</sub></p>
+<p align="center"><sub>Made by <a href="https://github.com/Julianization">Chengkai Xu (许成凯)</a> · SI Future</sub></p>
