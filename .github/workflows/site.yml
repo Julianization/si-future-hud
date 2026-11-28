@@ -29,11 +29,17 @@ jobs:
       - name: Build
         run: |
           sh scripts/build-site.sh
-          # Outside the company: link the public Vanguard site, and count visits on this domain.
+          # Outside the company: link the public Vanguard site, the docs, issues and source on GitHub,
+          # and count visits on this domain. The company GitLab can't be opened from outside.
           sed -i \
             -e 's#https://pages.release.ctripcorp.com/ckxu/vanguard/#https://julianization.github.io/vanguard/#g' \
             -e 's#data-domains="pages.release.ctripcorp.com"#data-domains="julianization.github.io"#' \
+            -e 's#http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/blob/#https://github.com/Julianization/si-future-hud/blob/#g' \
+            -e 's#http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud/-/issues#https://github.com/Julianization/si-future-hud/issues#g' \
+            -e 's#http://git.dev.sh.ctripcorp.com/ckxu/si-future-hud"#https://github.com/Julianization/si-future-hud"#g' \
+            -e 's#http://git.dev.sh.ctripcorp.com/ckxu"#https://github.com/Julianization"#g' \
             public/index.html
+          if grep -n 'ctripcorp\.com' public/index.html; then echo "public/index.html still links the company network" >&2; exit 1; fi
           touch public/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -46,7 +46,7 @@ pub const BUNDLE_ID: &str = "com.agenthud.next.preview";
 /// read when the site can't be reached (outside the company network).
 pub const FEEDS: [&str; 2] = [
     "https://pages.release.ctripcorp.com/ckxu/si-future-hud/update.json",
-    "https://raw.githubusercontent.com/ChengkaiXu123/si-future-hud/main/site/update.json",
+    "https://raw.githubusercontent.com/Julianization/si-future-hud/main/site/update.json",
 ];
 /// The disk image on the official site (always the latest release).
 pub const SITE_DMG: &str =
@@ -55,6 +55,6 @@ pub const SITE_DMG: &str =
 /// The release's disk image as a GitHub release asset.
 pub fn github_dmg(version: &str) -> String {
     format!(
-        "https://github.com/ChengkaiXu123/si-future-hud/releases/download/v{version}/SI-Future-HUD_{version}_aarch64.dmg"
+        "https://github.com/Julianization/si-future-hud/releases/download/v{version}/SI-Future-HUD_{version}_aarch64.dmg"
     )
 }
